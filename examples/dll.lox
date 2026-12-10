@@ -1,0 +1,178 @@
+#!/usr/bin/dotlox
+
+// Node for holding data
+class Node {
+	init(data) {
+		// Previous node in list
+		this.node_prev = nil;
+		// Next node in list
+		this.node_next = nil;
+		// Data stored in node
+		this.data	   = data;
+	}
+}
+
+// Doubly-linked list data structure
+class DLL {
+	init() {
+		// Pointer to beginning of list
+		this.node_head = nil;
+		// Pointer to end of list
+		this.node_tail = nil;
+		// Length of list
+		this.length	   = 0;
+	}
+
+	// Check if list is empty
+	isEmpty() {
+		if (this.length == 0 ) return true;
+		return false;
+	}
+
+	// Add data to front of list
+	pushFront(data) {
+		// Initialize node wrapper for data
+		var new_node = Node(data);
+
+		// Head and tail are same node in empty list
+		if (this.isEmpty()) {
+			this.node_head = new_node;
+			this.node_tail = new_node;
+		// Otherwise add new node in front of current head
+		} else {
+			// Link up old head to new node
+			new_node.node_next 		 = this.node_head;
+			this.node_head.node_prev = new_node;
+			// Make new node the new head
+			this.node_head			 = new_node;
+		}
+		// Increment list length
+		this.length = this.length + 1;
+	}
+
+	// Add data to back of list
+	pushBack(data) {
+		// Initialize node wrapper for data
+		var new_node = Node(data);
+
+		// Head and tail are same node in empty list
+		if (this.isEmpty()) {
+			this.node_head = new_node;
+			this.node_tail = new_node;
+		// Otherwise add new node in behind current tail
+		} else {
+			// Link up old tail to new node
+			new_node.node_prev 		 = this.node_tail;
+			this.node_tail.node_next = new_node;
+			// Make new node the new tail
+			this.node_tail			 = new_node;
+		}
+		// Increment list length
+		this.length = this.length + 1;
+	}
+
+	// Remove data from front of list and return it
+	popFront() {
+		// Return nil if list is empty
+		if (this.isEmpty()) {
+			return nil;
+		}
+
+		// Retrieve data
+		var data = this.node_head.data;
+
+		// If list only has one node
+		if (this.length == 1) {
+			// Empty it
+			this.node_head = nil;
+			this.node_tail = nil;
+		// Otherwise remove first node
+		} else {
+			this.node_head				= this.node_head.node_next;
+			this.node_head.node_prev 	= nil;
+		}
+
+		// Decrease length
+		this.length = this.length - 1;
+
+		// Return data
+		return data;
+	}
+
+	// Remove data from back of list and return it
+	popBack() {
+		// Return nil if list is empty
+		if (this.isEmpty()) {
+			return nil;
+		}
+
+		// Retrieve data
+		var data = this.node_tail.data;
+
+		// If list only has one node
+		if (this.length == 1) {
+			// Empty it
+			this.node_head = nil;
+			this.node_tail = nil;
+		// Otherwise remove last node
+		} else {
+			this.node_tail				= this.node_tail.node_prev;
+			this.node_tail.node_next 	= nil;
+		}
+
+		// Decrease length
+		this.length = this.length - 1;
+
+		// Return data
+		return data;
+	}
+}
+
+/* Test doubly linked list */
+
+// Initialize a list
+var list = DLL();
+
+// Take user input
+var exit = false;
+while (!exit) {
+	// Ask for user for data type
+	print "Would you like to enter a word or a number? [w/n]";
+	var data_type = read();
+	print "";
+
+	var input;
+	var error = false;
+
+	// Handle string or number
+	if (data_type == "w") {
+		print "Enter a word:";
+		input = read();
+	} else if (data_type == "n") {
+		print "Enter a number:";
+		input = readNum();
+	} else {
+		print "Invalid input, try again!";
+		error = true;
+	}
+	print "";
+
+	// Add to list
+	if (!error) list.pushBack(input);
+
+	// Allow user to exit loop
+	print "Would you like to add more? [y/n]";
+	var response = read();
+	if (response == "n") exit = true;
+	print "";
+}
+
+print "List contains:";
+
+// Pop data from list
+var len = list.length;
+for (var i = 0; i < len; i = i + 1) {
+	var data = list.popFront();
+	var num  = i + 1;
+	print num + ". " + data;
+}
