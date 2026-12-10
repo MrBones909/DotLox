@@ -110,6 +110,11 @@ public class Resolver : Expr.Visitor<object?>, Stmt.Visitor<object?> {
 		return null;
 	}
 
+	public object? VisitPutStmt(Stmt.Put stmt) {
+		Resolve(stmt.getExpression());
+		return null;
+	}
+
 	public object? VisitPrintStmt(Stmt.Print stmt) {
 		Resolve(stmt.getExpression());
 		return null;

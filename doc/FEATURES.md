@@ -91,6 +91,20 @@ Trims floating point off of number.
 
 Replaces specified characters with another set of specified characters in a specified value.
 
+## Statements
+
+DotLox supports extra statements:
+
+### `put`
+
+An alternative to the `print` statement which does not emit a "new line" character.
+
+```bash
+put 8;
+put 9;
+# outputs "89"
+```
+
 ### Documentation
 
 Information on the entire DotLox Standard Library can be found [here](LIBRARY.md).

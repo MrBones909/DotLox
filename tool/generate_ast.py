@@ -39,6 +39,7 @@ stmt_types = [
     "Expression : Expr expression",
     "Function   : Token name, List<Token> parameters, List<Stmt> body",
     "If         : Expr condition, Stmt thenBranch, Stmt? elseBranch",
+    "Put        : Expr expression",
     "Print      : Expr expression",
     "Return     : Token keyword, Expr? value",
     "While      : Expr condition, Stmt body",

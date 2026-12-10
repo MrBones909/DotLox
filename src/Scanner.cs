@@ -23,6 +23,7 @@ class Scanner {
 		{"if", 		TokenType.IF},
 		{"nil", 	TokenType.NIL},
 		{"or", 		TokenType.OR},
+		{"put",		TokenType.PUT},
 		{"print", 	TokenType.PRINT},
 		{"return", 	TokenType.RETURN},
 		{"super", 	TokenType.SUPER},

@@ -12,6 +12,7 @@ public abstract class Stmt {
 		public T VisitExpressionStmt(Expression stmt);
 		public T VisitFunctionStmt(Function stmt);
 		public T VisitIfStmt(If stmt);
+		public T VisitPutStmt(Put stmt);
 		public T VisitPrintStmt(Print stmt);
 		public T VisitReturnStmt(Return stmt);
 		public T VisitWhileStmt(While stmt);
@@ -136,6 +137,23 @@ public abstract class Stmt {
 
 		public override T Accept<T>(Visitor<T> visitor) {
 			return visitor.VisitIfStmt(this);
+		}
+	}
+
+	public class Put : Stmt {
+
+		readonly Expr expression;
+
+		public Expr getExpression() {
+			return expression;
+		}
+
+		public Put(Expr expression) {
+			this.expression = expression;
+		}
+
+		public override T Accept<T>(Visitor<T> visitor) {
+			return visitor.VisitPutStmt(this);
 		}
 	}
 

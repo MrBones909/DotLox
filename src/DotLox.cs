@@ -40,7 +40,7 @@ public class DotLox {
 		// Loop forever
 		for (;;) {
 			// Prompt
-			Console.Write("> ");
+			Console.Write("\n> ");
 
 			// Read user input
 			string? line = Console.ReadLine();
