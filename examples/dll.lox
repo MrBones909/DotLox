@@ -152,7 +152,7 @@ while (!exit) {
 		print "Enter a number:";
 		input = readNum();
 	} else {
-		print "Invalid input, try again!";
+		eprint "Invalid input, try again!";
 		error = true;
 	}
 	print "";
