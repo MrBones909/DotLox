@@ -105,6 +105,14 @@ put 9;
 # outputs "89"
 ```
 
+### `eput`
+
+An alternative to the `put` statement that outputs to the error stream instead of standard.
+
+### `eprint`
+
+An alternative to the `print` statement that outputs to the error stream instead of standard.
+
 ### Documentation
 
 Information on the entire DotLox Standard Library can be found [here](LIBRARY.md).

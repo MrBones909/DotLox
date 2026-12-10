@@ -368,9 +368,21 @@ public class Interpreter : Expr.Visitor<Object?>, Stmt.Visitor<Object?> {
 		return null;
 	}
 
+	public Object? VisitEPutStmt(Stmt.EPut stmt) {
+		Object? value = Evaluate(stmt.getExpression());
+		Console.Error.Write(Stringify(value));
+		return null;
+	}
+
 	public Object? VisitPutStmt(Stmt.Put stmt) {
 		Object? value = Evaluate(stmt.getExpression());
 		Console.Write(Stringify(value));
+		return null;
+	}
+
+	public Object? VisitEPrintStmt(Stmt.EPrint stmt) {
+		Object? value = Evaluate(stmt.getExpression());
+		Console.Error.WriteLine(Stringify(value));
 		return null;
 	}
 

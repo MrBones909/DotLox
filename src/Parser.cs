@@ -96,7 +96,9 @@ public class Parser {
 	private Stmt Statement() {
 		if (Match(TokenType.FOR)) return ForStatement();
 		if (Match(TokenType.IF)) return IfStatement();
+		if (Match(TokenType.EPUT)) return EPutStatement();
 		if (Match(TokenType.PUT)) return PutStatement();
+		if (Match(TokenType.EPRINT)) return EPrintStatement();
 		if (Match(TokenType.PRINT)) return PrintStatement();
 		if (Match(TokenType.RETURN)) return ReturnStatement();
 		if (Match(TokenType.WHILE)) return WhileStatement();
@@ -161,10 +163,24 @@ public class Parser {
 	}
 
 	// Parse print statement
+	private Stmt EPutStatement() {
+		Expr value = Expression();
+		Consume(TokenType.SEMICOLON, "Expect ';' after value.");
+		return new Stmt.EPut(value);
+	}
+
+	// Parse print statement
 	private Stmt PutStatement() {
 		Expr value = Expression();
 		Consume(TokenType.SEMICOLON, "Expect ';' after value.");
 		return new Stmt.Put(value);
+	}
+
+	// Parse print statement
+	private Stmt EPrintStatement() {
+		Expr value = Expression();
+		Consume(TokenType.SEMICOLON, "Expect ';' after value.");
+		return new Stmt.EPrint(value);
 	}
 
 	// Parse print statement
