@@ -171,18 +171,30 @@ fun run(str_line) {
 			}
 		} else if (op == POP) {
 			var reg = getWord(str_line, i + 1);
-			// Consume semicolon
-			if (getWord(str_line, i + 2) != ";") {
-				eprint "Error: Expected ';' after operand";
-				return false;
-			}
-			i = i + 2;
 			if (reg == ra) {
+				// Consume semicolon
+				if (getWord(str_line, i + 2) != ";") {
+					eprint "Error: Expected ';' after operand";
+					return false;
+				}
 				a = stack.pop();
+				i = i + 2;
 			} else if (reg == rb) {
+				// Consume semicolon
+				if (getWord(str_line, i + 2) != ";") {
+					eprint "Error: Expected ';' after operand";
+					return false;
+				}
 				b = stack.pop();
+				i = i + 2;
 			} else {
+				// Consume semicolon
+				if (getWord(str_line, i + 1) != ";") {
+					eprint "Error: Expected ';' after operand";
+					return false;
+				}
 				stack.pop();
+				i = i + 1;
 			}
 		} else if (op == MOV) {
 			var val_a = getWord(str_line, i + 1);
