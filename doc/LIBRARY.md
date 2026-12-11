@@ -221,3 +221,19 @@ This function takes two arguments. It was made with strings in mind but will wor
 **Types:** `string`
 
 This function returns a `string`.
+
+## `countWord(str)`
+
+A function which returns the word count of the given string.
+
+### Arguments
+
+**Types:** `string`
+
+This function takes one string. It will return 1 if given a number.
+
+### Returns
+
+**Types:** `number`
+
+This function returns a `number`.

@@ -152,6 +152,17 @@ public class Interpreter : Expr.Visitor<Object?>, Stmt.Visitor<Object?> {
 			}
 		}));
 
+		// Get word count of string
+		globals.Define("countWord", new NativeFunction(1, (interpreter, arguments) => {
+			string[] words;
+			try {
+				words = ((List<object>)arguments)[0].ToString().Split(' ');
+				return (double)words.Length;
+			} catch(System.Exception e) {
+				return 0;
+			}
+		}));
+
 		environment = globals;
 	}
 
