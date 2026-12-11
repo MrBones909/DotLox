@@ -7,6 +7,7 @@
  *
  * - PUSH	<value or register>
  * - POP	[register]
+ * - MOV	<value or register> <register>
  * - ADD
  * - SUB
  * - MULT
@@ -16,11 +17,12 @@
  * 
  * The PUSH command requires an operand which can by a string, number or register.
  * The POP command will operate on the stack and either delete a value or put it in the specified register.
+ * The MOV command will move a value into the specified register. Can move a value from one register to another.
  * The PRNT command will output the value at the top of the stack or the value in the specified register.
  * Mathematical commands pop two values from the stack and push the result back onto the stack.
  * Use the HALT command to stop the virtual machine.
  *
- * The virtual machine will only read two values on a line, a command and its operand.
+ * The virtual machine will only read one command and its operand.
  */
 
 // Node for holding data
@@ -123,6 +125,7 @@ fun run(str_line) {
 	// Commands
 	var PUSH = "PUSH";
 	var POP  = "POP";
+	var MOV	 = "MOV";
 	var ADD  = "ADD";
 	var SUB	 = "SUB";
 	var MULT = "MULT";
@@ -162,6 +165,19 @@ fun run(str_line) {
 			b = stack.pop();
 		} else {
 			stack.pop();
+		}
+	} else if (op == MOV) {
+		var val_a = getWord(str_line, 1);
+		var val_b = getWord(str_line, 2);
+		if (isNum(val_a)) val_a = numberify(val_a);
+		if (val_a == ra and val_b == rb) {
+			b = a;
+		} else if (val_a == rb and val_b == ra) {
+			a = b;
+		} else if (val_b == ra) {
+			a = val_a;
+		} else if (val_b == rb) {
+			b = val_a;
 		}
 	} else if (op == ADD) {
 		c = stack.pop();
