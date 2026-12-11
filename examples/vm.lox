@@ -1,0 +1,182 @@
+#!/usr/bin/dotlox
+
+/*
+ * Interactive Virtual Machine
+ * 
+ * Interact with command line by entering one of these commands:
+ *
+ * - PUSH <value>
+ * - POP
+ * - ADD
+ * - SUB
+ * - MULT
+ * - DIV 
+ * - PRNT
+ * - HALT
+ * 
+ * The PUSH command has an operand which can by a string or a number.
+ * Other commands operate on the stack.
+ * Use PRNT to see the top of the stack and HALT to stop the virtual machine.
+ */
+
+// Node for holding data
+class Node {
+	init(data) {
+		// Previous node in list
+		this.node_prev = nil;
+		// Next node in list
+		this.node_next = nil;
+		// Data stored in node
+		this.data	   = data;
+	}
+}
+
+class Stack {
+	init() {
+		// Pointer to beginning of list
+		this.node_head = nil;
+		// Length of list
+		this.length	   = 0;
+	}
+
+	// Check if list is empty
+	isEmpty() {
+		if (this.length == 0 ) return true;
+		return false;
+	}
+
+	// Push data to stack
+	push(data) {
+		// Initialize node wrapper for data
+		var new_node = Node(data);
+
+		// Head and tail are same node in empty stack
+		if (this.isEmpty()) {
+			this.node_head = new_node;
+		// Otherwise add new node in front of current head
+		} else {
+			// Link up old head to new node
+			new_node.node_prev 		 = this.node_head;
+			this.node_head.node_next = new_node;
+			// Make new node the new head
+			this.node_head			 = new_node;
+		}
+		// Increment list length
+		this.length = this.length + 1;
+	}
+
+	// Peek at data in stack return it
+	peek() {
+		// Return nil if stack is empty
+		if (this.isEmpty()) {
+			return nil;
+		}
+
+		// Retrieve data
+		var data = this.node_head.data;
+
+		// Return data
+		return data;
+	}
+
+	// Pop data from stack return it
+	pop() {
+		// Return nil if stack is empty
+		if (this.isEmpty()) {
+			return nil;
+		}
+
+		// Retrieve data
+		var data = this.node_head.data;
+
+		// If list only has one node
+		if (this.length == 1) {
+			// Empty it
+			this.node_head = nil;
+		// Otherwise remove first node
+		} else {
+			this.node_head				= this.node_head.node_prev;
+			this.node_head.node_next 	= nil;
+		}
+
+		// Decrease length
+		this.length = this.length - 1;
+
+		// Return data
+		return data;
+	}
+}
+
+// System stack
+var stack = Stack();
+
+fun run(str_line) {
+	// Commands
+	var PUSH = "PUSH";
+	var POP  = "POP";
+	var ADD  = "ADD";
+	var SUB	 = "SUB";
+	var MULT = "MULT";
+	var DIV  = "DIV";
+	var PRNT = "PRNT";
+	var HALT = "HALT";
+
+	// Get operation
+	var op = getWord(str_line, 0);
+
+	// Registers
+	var a;
+	var b;
+
+	if (op == PUSH) {
+		var val = getWord(str_line, 1);
+		if (isNum(val)) {
+			var num_val = numberify(val);
+			stack.push(num_val);
+		} else {
+			stack.push(val);
+		}
+	} else if (op == POP) {
+		stack.pop();
+	} else if (op == ADD) {
+		a = stack.pop();
+		b = stack.pop();
+		stack.push(a + b);
+	} else if (op == SUB) {
+		a = stack.pop();
+		b = stack.pop();
+		stack.push(b - a);
+	} else if (op == MULT) {
+		a = stack.pop();
+		b = stack.pop();
+		stack.push(a * b);
+	} else if (op == DIV) {
+		a = stack.pop();
+		b = stack.pop();
+		stack.push(b / a);
+	} else if (op == PRNT) {
+		put stack.peek();
+	} else if (op == HALT) {
+		return true;
+	} else {
+		eprint "Error: Invalid instruction";
+	}
+
+	return false;
+}
+
+fun main() {
+	var exit = false;
+	while (!exit) {
+		// Prompt
+		print "";
+		put "> ";
+
+		// Read user input
+		var str_line = read();
+		// Process input
+		exit = run(str_line);
+	}
+}
+
+main();
