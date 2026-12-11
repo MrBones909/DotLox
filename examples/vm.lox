@@ -22,6 +22,10 @@
  * Mathematical commands pop two values from the stack and push the result back onto the stack.
  * Use the HALT command to stop the virtual machine.
  *
+ * There are two registers available for commands:
+ * - ra
+ * - rb
+ *
  * The virtual machine will only read one command and its operand.
  */
 
