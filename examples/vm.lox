@@ -17,6 +17,8 @@
  * The PUSH command has an operand which can by a string or a number.
  * Other commands operate on the stack.
  * Use PRNT to see the top of the stack and HALT to stop the virtual machine.
+ *
+ * The virtual machine will only read two values on a line, a command and its operand.
  */
 
 // Node for holding data
