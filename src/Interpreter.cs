@@ -91,7 +91,13 @@ public class Interpreter : Expr.Visitor<Object?>, Stmt.Visitor<Object?> {
 
 		// Check if string is number
 		globals.Define("isNum", new NativeFunction(1, (interpreter, arguments) => {
-			bool isNum = Double.TryParse(((List<object>)arguments)[0].ToString(), out _);
+			bool isNum;
+
+			if (((List<object>)arguments)[0] != null) {
+				isNum = Double.TryParse(((List<object>)arguments)[0].ToString(), out _);
+			} else {
+				isNum = false;
+			}
 
 			return isNum;
 		}));
