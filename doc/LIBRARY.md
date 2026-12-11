@@ -205,3 +205,19 @@ This function takes three arguments. It was made with strings in mind but will w
 **Types:** `string`
 
 This function returns a `string`.
+
+## `getWord(str, idx)`
+
+A function which returns the word at the specified index in the given string.
+
+### Arguments
+
+**Types:** `string`, `number`
+
+This function takes two arguments. It was made with strings in mind but will work with numbers.
+
+### Returns
+
+**Types:** `string`
+
+This function returns a `string`.
