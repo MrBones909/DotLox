@@ -188,7 +188,7 @@ fun run(str_line) {
 			var val_a = getWord(str_line, i + 1);
 			var val_b = getWord(str_line, i + 2);
 			// Consume semicolon
-			if (getWord(str_line, i + 2) != ";") {
+			if (getWord(str_line, i + 3) != ";") {
 				eprint "Error: Expected ';' after operand";
 				return false;
 			}
