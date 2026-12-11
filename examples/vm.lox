@@ -116,6 +116,13 @@ class Stack {
 	}
 }
 
+// Handle missing semicolon
+fun missingSemicolon(type) {
+	print "";
+	eprint "Error: Expected ';' after " + type;
+	return false;
+}
+
 // System stack
 var stack = Stack();
 
@@ -155,8 +162,7 @@ fun run(str_line) {
 			var val = getWord(str_line, i + 1);
 			// Consume semicolon
 			if (getWord(str_line, i + 2) != ";") {
-				eprint "Error: Expected ';' after operand";
-				return false;
+				return missingSemicolon("operand");
 			}
 			i = i + 2;
 			if (isNum(val)) {
@@ -174,24 +180,21 @@ fun run(str_line) {
 			if (reg == ra) {
 				// Consume semicolon
 				if (getWord(str_line, i + 2) != ";") {
-					eprint "Error: Expected ';' after operand";
-					return false;
+					return missingSemicolon("operand");
 				}
 				a = stack.pop();
 				i = i + 2;
 			} else if (reg == rb) {
 				// Consume semicolon
 				if (getWord(str_line, i + 2) != ";") {
-					eprint "Error: Expected ';' after operand";
-					return false;
+					return missingSemicolon("operand");
 				}
 				b = stack.pop();
 				i = i + 2;
 			} else {
 				// Consume semicolon
 				if (getWord(str_line, i + 1) != ";") {
-					eprint "Error: Expected ';' after operand";
-					return false;
+					return missingSemicolon("command");
 				}
 				stack.pop();
 				i = i + 1;
@@ -201,8 +204,7 @@ fun run(str_line) {
 			var val_b = getWord(str_line, i + 2);
 			// Consume semicolon
 			if (getWord(str_line, i + 3) != ";") {
-				eprint "Error: Expected ';' after operand";
-				return false;
+				return missingSemicolon("operand");
 			}
 			i = i + 3;
 			if (isNum(val_a)) val_a = numberify(val_a);
@@ -218,8 +220,7 @@ fun run(str_line) {
 		} else if (op == ADD) {
 			// Consume semicolon
 			if (getWord(str_line, i + 1) != ";") {
-				eprint "Error: Expected ';' after command";
-				return false;
+				return missingSemicolon("command");
 			}
 			i = i + 1;
 			c = stack.pop();
@@ -228,8 +229,7 @@ fun run(str_line) {
 		} else if (op == SUB) {
 			// Consume semicolon
 			if (getWord(str_line, i + 1) != ";") {
-				eprint "Error: Expected ';' after command";
-				return false;
+				return missingSemicolon("command");
 			}
 			i = i + 1;
 			c = stack.pop();
@@ -238,8 +238,7 @@ fun run(str_line) {
 		} else if (op == MULT) {
 			// Consume semicolon
 			if (getWord(str_line, i + 1) != ";") {
-				eprint "Error: Expected ';' after command";
-				return false;
+				return missingSemicolon("command");
 			}
 			i = i + 1;
 			c = stack.pop();
@@ -248,8 +247,7 @@ fun run(str_line) {
 		} else if (op == DIV) {
 			// Consume semicolon
 			if (getWord(str_line, i + 1) != ";") {
-				eprint "Error: Expected ';' after command";
-				return false;
+				return missingSemicolon("command");
 			}
 			i = i + 1;
 			c = stack.pop();
@@ -260,24 +258,21 @@ fun run(str_line) {
 			if (reg == ra) {
 				// Consume semicolon
 				if (getWord(str_line, i + 2) != ";") {
-					eprint "Error: Expected ';' after operand";
-					return false;
+					return missingSemicolon("operand");
 				}
 				put a;
 				i = i + 2;
 			} else if (reg == rb) {
 				// Consume semicolon
 				if (getWord(str_line, i + 2) != ";") {
-					eprint "Error: Expected ';' after operand";
-					return false;
+					return missingSemicolon("operand");
 				}
 				put b;
 				i = i + 2;
 			} else {
 				// Consume semicolon
 				if (getWord(str_line, i + 1) != ";") {
-					eprint "Error: Expected ';' after command";
-					return false;
+					return missingSemicolon("command");
 				}
 				put stack.peek();
 				i = i + 1;
