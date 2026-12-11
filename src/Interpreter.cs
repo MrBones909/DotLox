@@ -143,13 +143,11 @@ public class Interpreter : Expr.Visitor<Object?>, Stmt.Visitor<Object?> {
 			try {
 				words = ((List<object>)arguments)[0].ToString().Split(' ');
 			} catch(System.Exception e) {
-				Console.Error.WriteLine($"{e.Message} \n");
 				return null;
 			}
 			try {
 				return words[(int)double.Parse(((List<object>)arguments)[1].ToString())];
 			} catch(System.Exception e) {
-				Console.Error.WriteLine($"{e.Message} \n");
 				return null;
 			}
 		}));

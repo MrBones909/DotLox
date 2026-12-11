@@ -5,18 +5,20 @@
  * 
  * Interact with command line by entering one of these commands:
  *
- * - PUSH <value>
- * - POP
+ * - PUSH	<value or register>
+ * - POP	[register]
  * - ADD
  * - SUB
  * - MULT
  * - DIV 
- * - PRNT
+ * - PRNT	[register]
  * - HALT
  * 
- * The PUSH command has an operand which can by a string or a number.
- * Other commands operate on the stack.
- * Use PRNT to see the top of the stack and HALT to stop the virtual machine.
+ * The PUSH command requires an operand which can by a string, number or register.
+ * The POP command will operate on the stack and either delete a value or put it in the specified register.
+ * The PRNT command will output the value at the top of the stack or the value in the specified register.
+ * Mathematical commands pop two values from the stack and push the result back onto the stack.
+ * Use the HALT command to stop the virtual machine.
  *
  * The virtual machine will only read two values on a line, a command and its operand.
  */
@@ -33,6 +35,7 @@ class Node {
 	}
 }
 
+// No arrays in lox
 class Stack {
 	init() {
 		// Pointer to beginning of list
@@ -112,6 +115,10 @@ class Stack {
 // System stack
 var stack = Stack();
 
+// System registers
+var a;
+var b;
+
 fun run(str_line) {
 	// Commands
 	var PUSH = "PUSH";
@@ -123,41 +130,64 @@ fun run(str_line) {
 	var PRNT = "PRNT";
 	var HALT = "HALT";
 
+	// Register pointers
+	var ra = "ra";
+	var rb = "rb";
+
 	// Get operation
 	var op = getWord(str_line, 0);
 
-	// Registers
-	var a;
-	var b;
+	// Temp Registers
+	var c;
+	var d;
 
+	// No switch statements in lox
 	if (op == PUSH) {
 		var val = getWord(str_line, 1);
 		if (isNum(val)) {
 			var num_val = numberify(val);
 			stack.push(num_val);
+		} else if (val == ra) {
+			stack.push(a);
+		} else if (val == rb) {
+			stack.push(b);
 		} else {
 			stack.push(val);
 		}
 	} else if (op == POP) {
-		stack.pop();
+		var reg = getWord(str_line, 1);
+		if (reg == ra) {
+			a = stack.pop();
+		} else if (reg == rb) {
+			b = stack.pop();
+		} else {
+			stack.pop();
+		}
 	} else if (op == ADD) {
-		a = stack.pop();
-		b = stack.pop();
-		stack.push(a + b);
+		c = stack.pop();
+		d = stack.pop();
+		stack.push(c + d);
 	} else if (op == SUB) {
-		a = stack.pop();
-		b = stack.pop();
-		stack.push(b - a);
+		c = stack.pop();
+		d = stack.pop();
+		stack.push(d - c);
 	} else if (op == MULT) {
-		a = stack.pop();
-		b = stack.pop();
-		stack.push(a * b);
+		c = stack.pop();
+		d = stack.pop();
+		stack.push(c * d);
 	} else if (op == DIV) {
-		a = stack.pop();
-		b = stack.pop();
-		stack.push(b / a);
+		c = stack.pop();
+		d = stack.pop();
+		stack.push(d / c);
 	} else if (op == PRNT) {
-		put stack.peek();
+		var reg = getWord(str_line, 1);
+		if (reg == ra) {
+			put a;
+		} else if (reg == rb) {
+			put b;
+		} else {
+			put stack.peek();
+		}
 	} else if (op == HALT) {
 		return true;
 	} else {
