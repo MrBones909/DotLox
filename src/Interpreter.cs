@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 using DotLox.Exception;
 
 namespace DotLox;
@@ -154,13 +156,14 @@ public class Interpreter : Expr.Visitor<Object?>, Stmt.Visitor<Object?> {
 
 		// Get word count of string
 		globals.Define("countWord", new NativeFunction(1, (interpreter, arguments) => {
-			string[] words;
 			try {
-				words = ((List<object>)arguments)[0].ToString().Split(' ');
-				return (double)words.Length;
+				string[] words = ((List<object>)arguments)[0].ToString().Split(' ');
+				if (words[0] != null) {
+					return (double)words.Length;
+				}
 			} catch(System.Exception e) {
-				return 0;
 			}
+			return 0;
 		}));
 
 		environment = globals;

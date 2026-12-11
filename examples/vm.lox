@@ -25,8 +25,6 @@
  * There are two registers available for commands:
  * - ra
  * - rb
- *
- * The virtual machine will only read one command and its operand.
  */
 
 // Node for holding data
@@ -141,77 +139,86 @@ fun run(str_line) {
 	var ra = "ra";
 	var rb = "rb";
 
-	// Get operation
-	var op = getWord(str_line, 0);
-
 	// Temp Registers
 	var c;
 	var d;
 
-	// No switch statements in lox
-	if (op == PUSH) {
-		var val = getWord(str_line, 1);
-		if (isNum(val)) {
-			var num_val = numberify(val);
-			stack.push(num_val);
-		} else if (val == ra) {
-			stack.push(a);
-		} else if (val == rb) {
-			stack.push(b);
+	// Get count
+	var count = countWord(str_line);
+
+	for (var i = 0; i < count; i = i + 1) {
+		// Get operation
+		var op = getWord(str_line, i);
+
+		// No switch statements in lox
+		if (op == PUSH) {
+			var val = getWord(str_line, i + 1);
+			i = i + 1;
+			if (isNum(val)) {
+				var num_val = numberify(val);
+				stack.push(num_val);
+			} else if (val == ra) {
+				stack.push(a);
+			} else if (val == rb) {
+				stack.push(b);
+			} else {
+				stack.push(val);
+			}
+		} else if (op == POP) {
+			var reg = getWord(str_line, i + 1);
+			i = i + 1;
+			if (reg == ra) {
+				a = stack.pop();
+			} else if (reg == rb) {
+				b = stack.pop();
+			} else {
+				stack.pop();
+			}
+		} else if (op == MOV) {
+			var val_a = getWord(str_line, i + 1);
+			var val_b = getWord(str_line, i + 2);
+			i = i + 2;
+			if (isNum(val_a)) val_a = numberify(val_a);
+			if (val_a == ra and val_b == rb) {
+				b = a;
+			} else if (val_a == rb and val_b == ra) {
+				a = b;
+			} else if (val_b == ra) {
+				a = val_a;
+			} else if (val_b == rb) {
+				b = val_a;
+			}
+		} else if (op == ADD) {
+			c = stack.pop();
+			d = stack.pop();
+			stack.push(c + d);
+		} else if (op == SUB) {
+			c = stack.pop();
+			d = stack.pop();
+			stack.push(d - c);
+		} else if (op == MULT) {
+			c = stack.pop();
+			d = stack.pop();
+			stack.push(c * d);
+		} else if (op == DIV) {
+			c = stack.pop();
+			d = stack.pop();
+			stack.push(d / c);
+		} else if (op == PRNT) {
+			var reg = getWord(str_line, i + 1);
+			i = i + 1;
+			if (reg == ra) {
+				put a;
+			} else if (reg == rb) {
+				put b;
+			} else {
+				put stack.peek();
+			}
+		} else if (op == HALT) {
+			return true;
 		} else {
-			stack.push(val);
+			eprint "Error: Invalid instruction";
 		}
-	} else if (op == POP) {
-		var reg = getWord(str_line, 1);
-		if (reg == ra) {
-			a = stack.pop();
-		} else if (reg == rb) {
-			b = stack.pop();
-		} else {
-			stack.pop();
-		}
-	} else if (op == MOV) {
-		var val_a = getWord(str_line, 1);
-		var val_b = getWord(str_line, 2);
-		if (isNum(val_a)) val_a = numberify(val_a);
-		if (val_a == ra and val_b == rb) {
-			b = a;
-		} else if (val_a == rb and val_b == ra) {
-			a = b;
-		} else if (val_b == ra) {
-			a = val_a;
-		} else if (val_b == rb) {
-			b = val_a;
-		}
-	} else if (op == ADD) {
-		c = stack.pop();
-		d = stack.pop();
-		stack.push(c + d);
-	} else if (op == SUB) {
-		c = stack.pop();
-		d = stack.pop();
-		stack.push(d - c);
-	} else if (op == MULT) {
-		c = stack.pop();
-		d = stack.pop();
-		stack.push(c * d);
-	} else if (op == DIV) {
-		c = stack.pop();
-		d = stack.pop();
-		stack.push(d / c);
-	} else if (op == PRNT) {
-		var reg = getWord(str_line, 1);
-		if (reg == ra) {
-			put a;
-		} else if (reg == rb) {
-			put b;
-		} else {
-			put stack.peek();
-		}
-	} else if (op == HALT) {
-		return true;
-	} else {
-		eprint "Error: Invalid instruction";
 	}
 
 	return false;
