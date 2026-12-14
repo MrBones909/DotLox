@@ -123,6 +123,13 @@ fun missingSemicolon(type) {
 	return false;
 }
 
+// Handle non-number in number operation
+fun notNum(operation) {
+	print "";
+	eprint "Error: Can only " + operation + " numbers";
+	return false;
+}
+
 // System stack
 var stack = Stack();
 
@@ -225,6 +232,11 @@ fun run(str_line) {
 			i = i + 1;
 			c = stack.pop();
 			d = stack.pop();
+			if (c == nil or d == nil) {
+				print "";
+				eprint "Error: Cannot add nil";
+				return false;
+			}
 			stack.push(c + d);
 		} else if (op == SUB) {
 			// Consume semicolon
@@ -234,6 +246,7 @@ fun run(str_line) {
 			i = i + 1;
 			c = stack.pop();
 			d = stack.pop();
+			if (!isNum(c) or !isNum(d)) return notNum("subtract");
 			stack.push(d - c);
 		} else if (op == MULT) {
 			// Consume semicolon
@@ -243,6 +256,7 @@ fun run(str_line) {
 			i = i + 1;
 			c = stack.pop();
 			d = stack.pop();
+			if (!isNum(c) or !isNum(d)) return notNum("multiply");
 			stack.push(c * d);
 		} else if (op == DIV) {
 			// Consume semicolon
@@ -252,6 +266,7 @@ fun run(str_line) {
 			i = i + 1;
 			c = stack.pop();
 			d = stack.pop();
+			if (!isNum(c) or !isNum(d)) return notNum("divide");
 			stack.push(d / c);
 		} else if (op == PRNT) {
 			var reg = getWord(str_line, i + 1);
