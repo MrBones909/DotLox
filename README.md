@@ -53,7 +53,7 @@ sudo make install
 make install
 ```
 
-This command will build the release configuration and then move the resulting binary to `/usr/bin/`.
+This command will build the release configuration and then move the resulting binary to `/usr/local/bin/` unless a different directory is specified with the `DESTDIR` flag.
 
 ### Other
 
