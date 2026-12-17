@@ -13,7 +13,7 @@ OBJ_DIR = obj
 DBG = $(BIN_DIR)/Debug/net10.0/$(EXE)
 REL = $(BIN_DIR)/Release/net10.0/$(EXE)
 
-.PHONY: debug release script install test clean
+.PHONY: debug release script install test clean ifdef else endif
 
 # Targets
 debug: $(DBG)
@@ -29,13 +29,20 @@ $(REL):
 script:
 	python tool/generate_ast.py src/
 
+ifndef $(DESTDIR)
+DESTDIR = /usr/bin
+endif
+
 # Install to /usr/bin
 install: $(REL)
-	@if [ -f /usr/bin/$(EXE) ]; then \
-		rm /usr/bin/$(EXE)*;		 \
+	@if [ -f $(DESTDIR)/$(EXE) ]; then 			\
+		rm $(DESTDIR)/$(EXE) 					\
+		   $(DESTDIR)/$(EXE).deps.json			\
+		   $(DESTDIR)/$(EXE).dll				\
+		   $(DESTDIR)/$(EXE).runtimeconfig.json;\
 	fi
-	@if [ -f $(REL) ]; then			 \
-		mv $(REL)* /usr/bin; 		 \
+	@if [ -f $(REL) ]; then			 			\
+		mv $(REL)* $(DESTDIR); 		 			\
 	fi
 
 # Run tests
