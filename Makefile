@@ -30,7 +30,7 @@ script:
 	python tool/generate_ast.py src/
 
 ifndef $(DESTDIR)
-DESTDIR = /usr/bin
+DESTDIR = /usr/local/bin
 endif
 
 # Install to /usr/bin
